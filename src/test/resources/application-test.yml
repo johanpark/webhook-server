@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: webhook-server-test
+  datasource:
+    url: "jdbc:sqlite::memory:"
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+webhook:
+  secret: test-secret-key
+
+logging:
+  level:
+    com.aladin.webhook: INFO

@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: webhook-server
+  datasource:
+    url: jdbc:sqlite:webhook.db
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+
+webhook:
+  secret: ${WEBHOOK_SECRET:default-secret-key-for-development}
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.aladin.webhook: DEBUG
+    org.hibernate.SQL: DEBUG

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gradle wrapper:*)",
+      "Bash(chmod:*)",
+      "Bash(curl:*)",
+      "Bash(tree:*)",
+      "Bash(./gradlew test:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(./gradlew clean test:*)",
+      "Bash(open:*)"
+    ]
+  }
+}
